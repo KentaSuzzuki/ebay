@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 
+
 const VisualEditor = ({ template, onBack }) => {
   const [selectedElement, setSelectedElement] = useState(null);
   const [elementStyles, setElementStyles] = useState({});
@@ -11,7 +12,6 @@ const VisualEditor = ({ template, onBack }) => {
   const [showNewSectionPanel, setShowNewSectionPanel] = useState(false);
   const [insertionMode, setInsertionMode] = useState(false);
   const [selectedInsertionPoint, setSelectedInsertionPoint] = useState(null);
-  const [isMobile, setIsMobile] = useState(false);
   const iframeRef = useRef(null);
   const previewRef = useRef(null);
 
@@ -318,6 +318,7 @@ const VisualEditor = ({ template, onBack }) => {
     const file = event.target.files[0];
     if (file) {
       const reader = new FileReader();
+
       reader.onload = (e) => {
         const imageUrl = e.target.result;
         // Update the image src instead of background styles
@@ -326,6 +327,7 @@ const VisualEditor = ({ template, onBack }) => {
       reader.readAsDataURL(file);
     }
   };
+
 
   const handleAddNewSection = (sectionType, insertionPoint = null) => {
     // Count existing sections to create numbered sections
@@ -474,18 +476,6 @@ const VisualEditor = ({ template, onBack }) => {
   }, [template.html, elementTexts, elementStyles, editableElements]);
 
   // Update iframe when styles or text change
-  // Detect mobile devices
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
   useEffect(() => {
     const iframe = iframeRef.current;
     if (iframe) {
@@ -516,9 +506,11 @@ const VisualEditor = ({ template, onBack }) => {
   const selectedElementData = selectedElement ? editableElements.find(el => el.id === selectedElement) : null;
 
   return (
+
     <div className="visual-editor canva-style">
       <div className="editor-header">
         <button onClick={onBack} className="btn btn-back">← Back to Templates</button>
+
         <h2>Visual Editor - {template.name}</h2>
         <div className="editor-actions">
           <button 
@@ -527,6 +519,7 @@ const VisualEditor = ({ template, onBack }) => {
           >
             {showCode ? 'Hide Code' : 'Show Code'}
           </button>
+
           <button onClick={handleExport} className="btn btn-secondary">
             Copy HTML
           </button>
@@ -536,9 +529,11 @@ const VisualEditor = ({ template, onBack }) => {
         </div>
       </div>
 
+
       <div className="editor-container canva-layout">
         {/* Left Sidebar - Element List */}
         <div className="editor-sidebar">
+
           <div className="sidebar-section">
             <h3>Elements</h3>
             <div className="element-list">
@@ -671,26 +666,33 @@ const VisualEditor = ({ template, onBack }) => {
                       <span>Heading</span>
                     </button>
             <button 
+
                       className="section-type-btn"
                       onClick={() => handleAddNewSection('text', selectedInsertionPoint)}
             >
+
                       <span className="section-icon">📄</span>
                       <span>Text Block</span>
             </button>
             <button 
+
                       className="section-type-btn"
                       onClick={() => handleAddNewSection('image', selectedInsertionPoint)}
             >
+
                       <span className="section-icon">🖼️</span>
                       <span>Image</span>
             </button>
             <button 
+
                       className="section-type-btn"
                       onClick={() => handleAddNewSection('list', selectedInsertionPoint)}
             >
+
                       <span className="section-icon">📋</span>
                       <span>List</span>
             </button>
+
                   </div>
                 </div>
               )}
@@ -716,10 +718,10 @@ const VisualEditor = ({ template, onBack }) => {
             )}
           </div>
 
-            <div
-              className="preview-container canva-preview"
-              ref={previewRef}
-              onClick={handlePreviewClick}
+          <div
+            className="preview-container canva-preview"
+            ref={previewRef}
+            onClick={handlePreviewClick}
             onMouseMove={handlePreviewHover}
           >
             <iframe
@@ -730,6 +732,7 @@ const VisualEditor = ({ template, onBack }) => {
               sandbox="allow-same-origin"
             />
           </div>
+
 
           {/* Floating Property Panel */}
           {showPropertyPanel && selectedElementData && (
@@ -755,9 +758,11 @@ const VisualEditor = ({ template, onBack }) => {
                 <div className="property-group">
                   <label>Text Content:</label>
                   <textarea
+
                     value={elementTexts[selectedElement] || selectedElementData.text}
                     onChange={(e) => handleTextChange(e.target.value)}
                     rows="3"
+
                     className="property-input"
                     placeholder="Enter your text..."
                   />
@@ -829,8 +834,9 @@ const VisualEditor = ({ template, onBack }) => {
                         placeholder="200"
                       />
                     </div>
-                  </div>
-                )}
+                </div>
+              )}
+
 
                 {/* Color Section */}
                 <div className="property-section">
@@ -848,6 +854,7 @@ const VisualEditor = ({ template, onBack }) => {
                         />
                 <input
                   type="text"
+
                           value={elementStyles[selectedElement]?.color || '#000000'}
                           onChange={(e) => handleStyleChange('color', e.target.value)}
                           className="color-text"
@@ -856,11 +863,13 @@ const VisualEditor = ({ template, onBack }) => {
                       </div>
               </div>
 
+
                     <div className="color-option">
                       <label>Background</label>
                       <div className="color-input-group">
                 <input
                   type="color"
+
                           value={elementStyles[selectedElement]?.backgroundColor || '#ffffff'}
                           onChange={(e) => handleStyleChange('backgroundColor', e.target.value)}
                           className="color-picker"
@@ -873,6 +882,7 @@ const VisualEditor = ({ template, onBack }) => {
                           placeholder="#ffffff"
                 />
               </div>
+
                     </div>
                   </div>
 
@@ -911,6 +921,7 @@ const VisualEditor = ({ template, onBack }) => {
                           -
                         </button>
                 <input
+
                           type="number"
                           value={parseInt(elementStyles[selectedElement]?.fontSize || '16')}
                           onChange={(e) => handleStyleChange('fontSize', `${e.target.value}px`)}
@@ -930,6 +941,7 @@ const VisualEditor = ({ template, onBack }) => {
                       </div>
               </div>
 
+
                     <div className="typography-option">
                       <label>Font Weight</label>
                       <div className="weight-buttons">
@@ -946,15 +958,18 @@ const VisualEditor = ({ template, onBack }) => {
                           Regular
                         </button>
               <button 
+
                           className={`weight-btn ${elementStyles[selectedElement]?.fontWeight === 'bold' ? 'active' : ''}`}
                           onClick={() => handleStyleChange('fontWeight', 'bold')}
               >
+
                           Bold
               </button>
             </div>
                     </div>
                   </div>
         </div>
+
 
                 {/* Alignment Section */}
                 <div className="property-section">
@@ -985,25 +1000,31 @@ const VisualEditor = ({ template, onBack }) => {
                   </div>
           </div>
           
+
                 {/* Layout Section */}
                 <div className="property-section">
                   <h5>Layout</h5>
 
                   <div className="layout-buttons">
             <button 
+
                       className={`layout-btn ${elementStyles[selectedElement]?.margin === '0 auto' ? 'active' : ''}`}
                       onClick={() => handleStyleChange('margin', '0 auto')}
                       title="Center Element"
             >
+
                       Center
             </button>
             <button 
+
                       className={`layout-btn ${elementStyles[selectedElement]?.margin === '0' ? 'active' : ''}`}
                       onClick={() => handleStyleChange('margin', '0')}
                       title="Reset Margin"
             >
+
                       Reset
             </button>
+
                   </div>
                 </div>
 
@@ -1033,6 +1054,7 @@ const VisualEditor = ({ template, onBack }) => {
                         placeholder="https://example.com/image.jpg"
                       />
           </div>
+
 
                     <div className="image-size">
                       <label>Image Size:</label>
@@ -1068,6 +1090,7 @@ const VisualEditor = ({ template, onBack }) => {
                   </div>
                 </div>
 
+
                 {/* Effects Section */}
                 <div className="property-section">
                   <h5>Effects</h5>
@@ -1083,6 +1106,7 @@ const VisualEditor = ({ template, onBack }) => {
                         Uppercase
                       </label>
             </div>
+
 
                     <div className="effect-option">
                       <label>
@@ -1101,20 +1125,14 @@ const VisualEditor = ({ template, onBack }) => {
           )}
 
           {showCode && (
-            <div className={`code-preview ${isMobile ? 'mobile-visible' : ''}`}>
+            <div className="code-preview">
               <h3>Generated HTML Code</h3>
-              {isMobile && (
-                <button 
-                  className="close-code-btn"
-                  onClick={() => setShowCode(false)}
-                >
-                  Close
-                </button>
-              )}
               <textarea
+
                 value={generateModifiedHTML()}
                 readOnly
-                rows={isMobile ? "20" : "15"}
+                rows="15"
+
                 className="code-textarea"
               />
             </div>
@@ -1126,3 +1144,4 @@ const VisualEditor = ({ template, onBack }) => {
 };
 
 export default VisualEditor;
+

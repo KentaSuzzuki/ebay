@@ -109,14 +109,6 @@
   color: #333;
 }
 
-
-@media (max-width: 768px) {
-  .ui-button-row{
-    display: flex;
-    justify-content: center ;
-  }
-}
-
 .form-group input,
 .form-group textarea,
 .form-group select {
@@ -702,6 +694,16 @@
   background: #f8f9fa;
 }
 
+.template-preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  transform: scale(0.6);
+  transform-origin: top left;
+  width: 166.67%; /* 100% / 0.6 */
+  height: 166.67%; /* 100% / 0.6 */
+}
+
 .preview-mini {
   transform: scale(0.6);
   transform-origin: top left;
@@ -1038,22 +1040,24 @@
   background: #f5f5f5;
   border-radius: 8px;
   margin: 20px;
-  overflow: visible;
+  overflow: hidden;
   cursor: crosshair;
-  min-height: auto;
 }
 
 .canva-iframe {
   width: 100%;
-  height: auto;
-  min-height: 500px;
+  height: 600px;
   border: none;
   border-radius: 8px;
+  /* transform: scale(0.9); */
+  /* transform-origin: top center; */
+  /* width: 111.11%; */
+  /* height: 666.67px; */
   pointer-events: none;
-  position: relative;
-  top: auto;
-  left: auto;
-  transform: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 /* Floating Property Panel */
@@ -1558,341 +1562,52 @@
   font-size: 13px;
 }
 
-/* Mobile Responsive Updates */
+/* Responsive Updates */
 @media (max-width: 1200px) {
   .canva-layout {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
-    height: auto;
-    min-height: calc(100vh - 120px);
   }
 
   .canva-style .editor-sidebar {
     max-height: 200px;
     border-right: none;
     border-bottom: 1px solid #e1e5e9;
-    overflow-y: auto;
   }
 
-  /* .floating-property-panel {
+  .floating-property-panel {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     max-width: 90vw;
-    max-height: 80vh;
-    overflow-y: auto;
-  } */
+  }
 }
 
 @media (max-width: 768px) {
-  .app-header h1 {
-    font-size: 1.8rem;
-  }
-
-  .step-indicator {
-    gap: 15px;
-    flex-wrap: wrap;
-  }
-
-  .step-indicator span {
-    padding: 6px 12px;
-    font-size: 14px;
-  }
-
-  .container {
-    padding: 10px;
-  }
-
   .canva-style .editor-header {
     flex-direction: column;
     align-items: stretch;
-    padding: 12px 16px;
-  }
-
-  .canva-style .editor-header h3 {
-    font-size: 18px;
-    margin-bottom: 8px;
   }
 
   .canva-style .editor-actions {
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .canva-style .editor-actions .btn {
-    padding: 8px 16px;
-    font-size: 14px;
-    margin: 4px;
-  }
-
-  .canva-layout {
-    height: auto;
-    min-height: calc(100vh - 100px);
-  }
-
-  .canva-style .editor-sidebar {
-    max-height: 150px;
-    padding: 12px;
-  }
-
-  .canva-style .sidebar-section {
-    padding: 12px 16px;
-  }
-
-  .canva-style .sidebar-section h3 {
-    font-size: 12px;
-    margin-bottom: 8px;
-  }
-
-  .canva-style .element-item {
-    padding: 8px 10px;
-    margin-bottom: 6px;
-  }
-
-  .canva-style .element-name {
-    font-size: 12px;
-  }
-
-  .canva-style .element-text {
-    font-size: 10px;
-  }
-
-  .canva-canvas {
-    padding: 12px;
-  }
-
-  .canva-style .canvas-header {
-    padding: 12px 16px;
-  }
-
-  .canva-style .canvas-header h3 {
-    font-size: 14px;
-  }
-
-  .canva-style .canvas-header p {
-    font-size: 12px;
   }
 
   .canva-iframe {
-    border-radius: 8px;
-    width: 100%;
-    height: auto;
-    padding: 15px;
+    height: 400px;
+    transform: scale(0.7);
+    width: 142.86%;
+    height: 571.43px;
   }
 
   .floating-property-panel {
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    right: 10px;
-    transform: none;
-    max-width: none;
-    max-height: 80vh;
-    overflow-y: auto;
-    z-index: 1000;
-  }
-
-  .floating-property-panel .panel-content {
-    max-height: 60vh;
-    overflow-y: auto;
-  }
-
-  .property-section {
-    margin-bottom: 16px;
-  }
-
-  .property-section h4 {
-    font-size: 14px;
-    margin-bottom: 8px;
-  }
-
-  .color-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
-
-  .preset-colors {
-    grid-template-columns: repeat(6, 1fr);
-    gap: 6px;
-  }
-
-  .typography-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .size-controls {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .weight-buttons {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
-  }
-
-  .alignment-buttons {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-  }
-
-  .effect-options {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .image-size-controls {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .add-section-container {
-    padding: 12px;
-  }
-
-  .add-section-btn {
-    padding: 10px 16px;
-    font-size: 14px;
-  }
-
-  .new-section-panel {
-    padding: 16px;
-  }
-
-  .section-types {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-
-  .section-type-btn {
-    padding: 12px 8px;
-    font-size: 12px;
-  }
-
-  .placement-options {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .placement-btn {
-    padding: 10px 12px;
-    font-size: 12px;
-  }
-
-  .insertion-mode-panel {
-    padding: 12px;
-  }
-
-  .insertion-instructions {
-    font-size: 12px;
-    padding: 8px;
-  }
-
-  .cancel-btn {
-    padding: 8px 16px;
-    font-size: 12px;
-  }
-
-  .insertion-confirmation {
-    padding: 8px 12px;
-    font-size: 12px;
-  }
-
-  /* Hide code panel on mobile by default */
-  .code-panel {
-    display: none;
-  }
-
-  .code-panel.mobile-visible {
-    display: block;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: white;
-    z-index: 1001;
-    padding: 20px;
-    overflow-y: auto;
-  }
-
-  .code-panel.mobile-visible .code-content {
-    max-height: calc(100vh - 100px);
-    overflow-y: auto;
-  }
-
-  .code-panel.mobile-visible .close-code-btn {
     position: fixed;
     top: 20px;
+    left: 20px;
     right: 20px;
-    background: #007185;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-    z-index: 1002;
-  }
-}
-
-@media (max-width: 480px) {
-  .app-header h1 {
-    font-size: 1.5rem;
-  }
-
-  .step-indicator {
-    gap: 10px;
-  }
-
-  .step-indicator span {
-    padding: 4px 8px;
-    font-size: 12px;
-  }
-
-  .canva-style .editor-header h3 {
-    font-size: 16px;
-  }
-
-  .canva-style .editor-actions .btn {
-    padding: 6px 12px;
-    font-size: 12px;
-  }
-
-  .canva-style .editor-sidebar {
-    max-height: 120px;
-  }
-
-  .canva-iframe {
-    height: auto;
-  }
-
-  .floating-property-panel {
-    top: 5px;
-    left: 5px;
-    right: 5px;
-    max-height: 85vh;
-  }
-
-  .color-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .preset-colors {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .weight-buttons {
-    grid-template-columns: 1fr;
-  }
-
-  .alignment-buttons {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .section-types {
-    grid-template-columns: 1fr;
+    transform: none;
+    max-width: none;
   }
 }
 

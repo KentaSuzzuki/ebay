@@ -11,7 +11,7 @@ class OpenAIService {
           'Authorization': `Bearer ${OPENAI_API_KEY}`
         },
         body: JSON.stringify({
-          model: 'gpt-4',
+          model: 'gpt-5',
           messages: messages,
           max_tokens: 500,
           temperature: 0.7
