@@ -859,8 +859,8 @@ const VisualEditor = ({ template, onBack }) => {
                           onChange={(e) => handleStyleChange('color', e.target.value)}
                           className="color-text"
                           placeholder="#000000"
-                        />
-                      </div>
+                />
+              </div>
               </div>
 
 
@@ -901,7 +901,7 @@ const VisualEditor = ({ template, onBack }) => {
                       ))}
                     </div>
                   </div>
-                </div>
+              </div>
 
                 {/* Typography Section */}
                 <div className="property-section">
@@ -929,7 +929,7 @@ const VisualEditor = ({ template, onBack }) => {
                           min="8"
                           max="72"
                         />
-                        <button
+              <button 
                           className="size-btn"
                           onClick={() => {
                             const currentSize = parseInt(elementStyles[selectedElement]?.fontSize || '16');
@@ -937,9 +937,9 @@ const VisualEditor = ({ template, onBack }) => {
                           }}
                         >
                           +
-                        </button>
-                      </div>
-              </div>
+              </button>
+            </div>
+        </div>
 
 
                     <div className="typography-option">
@@ -968,8 +968,8 @@ const VisualEditor = ({ template, onBack }) => {
             </div>
                     </div>
                   </div>
-        </div>
-
+          </div>
+          
 
                 {/* Alignment Section */}
                 <div className="property-section">
@@ -983,21 +983,21 @@ const VisualEditor = ({ template, onBack }) => {
                     >
                       ⬅️
                     </button>
-                    <button
+            <button 
                       className={`align-btn ${elementStyles[selectedElement]?.textAlign === 'center' ? 'active' : ''}`}
                       onClick={() => handleStyleChange('textAlign', 'center')}
                       title="Align Center"
-                    >
+            >
                       ↔️
-                    </button>
-                    <button
+            </button>
+            <button 
                       className={`align-btn ${elementStyles[selectedElement]?.textAlign === 'right' ? 'active' : ''}`}
                       onClick={() => handleStyleChange('textAlign', 'right')}
                       title="Align Right"
-                    >
+            >
                       ➡️
-                    </button>
-                  </div>
+            </button>
+          </div>
           </div>
           
 
@@ -1041,7 +1041,7 @@ const VisualEditor = ({ template, onBack }) => {
                         onChange={(e) => handleImageUpload(e)}
                         className="image-input"
                       />
-                    </div>
+            </div>
 
                     <div className="image-url">
                       <label>Image URL:</label>

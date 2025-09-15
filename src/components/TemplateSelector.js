@@ -45,13 +45,7 @@ const TemplateSelector = ({ templates, onSelect, onBack }) => {
           >
             {renderTemplatePreview(template)}
             <div className="template-info">
-              <h3>{template.name}</h3>
-              <p>{template.description}</p>
-              <div className="template-features">
-                <span className="feature-tag">Mobile Responsive</span>
-                <span className="feature-tag">eBay Compatible</span>
-                <span className="feature-tag">Professional</span>
-              </div>
+              
             </div>
           </div>
         ))}
