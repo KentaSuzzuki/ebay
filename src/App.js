@@ -2,15 +2,18 @@ import React, { useState } from 'react';
 import Chatbot from './components/Chatbot';
 import TemplateSelector from './components/TemplateSelector';
 import VisualEditor from './components/VisualEditor';
+import ErrorBoundary from './components/ErrorBoundary';
 import './App.css';
 
 function App() {
   const [currentStep, setCurrentStep] = useState('chatbot');
-  const [listingData, setListingData] = useState({});
+  const [templateData, setTemplateData] = useState({});
+  const [generatedTemplates, setGeneratedTemplates] = useState([]);
   const [selectedTemplate, setSelectedTemplate] = useState(null);
 
   const handleChatbotComplete = (data) => {
-    setListingData(data);
+    setTemplateData(data.templateData);
+    setGeneratedTemplates(data.templates);
     setCurrentStep('templates');
   };
 
@@ -28,38 +31,39 @@ function App() {
   };
 
   return (
-    <div className="App">
-      <header className="app-header">
-        <h1>eBay Listing Generator</h1>
-        <div className="step-indicator">
-          <span className={currentStep === 'chatbot' ? 'active' : ''}>1. Chat</span>
-          <span className={currentStep === 'templates' ? 'active' : ''}>2. Template</span>
-          <span className={currentStep === 'editor' ? 'active' : ''}>3. Edit</span>
-        </div>
-      </header>
+    <ErrorBoundary>
+      <div className="App">
+        <header className="app-header">
+          <h1>eBay Template Visual Editor</h1>
+          <div className="step-indicator">
+            <span className={currentStep === 'chatbot' ? 'active' : ''}>1. Design</span>
+            <span className={currentStep === 'templates' ? 'active' : ''}>2. Choose</span>
+            <span className={currentStep === 'editor' ? 'active' : ''}>3. Edit</span>
+          </div>
+        </header>
 
-      <main className="container">
-        {currentStep === 'chatbot' && (
-          <Chatbot onComplete={handleChatbotComplete} />
-        )}
-        
-        {currentStep === 'templates' && (
-          <TemplateSelector 
-            onSelect={handleTemplateSelect}
-            onBack={handleBackToChatbot}
-            listingData={listingData}
-          />
-        )}
-        
-        {currentStep === 'editor' && (
-          <VisualEditor 
-            template={selectedTemplate}
-            listingData={listingData}
-            onBack={handleBackToTemplates}
-          />
-        )}
-      </main>
-    </div>
+        <main className="container">
+          {currentStep === 'chatbot' && (
+            <Chatbot onComplete={handleChatbotComplete} />
+          )}
+          
+          {currentStep === 'templates' && (
+            <TemplateSelector 
+              templates={generatedTemplates}
+              onSelect={handleTemplateSelect}
+              onBack={handleBackToChatbot}
+            />
+          )}
+          
+          {currentStep === 'editor' && selectedTemplate && (
+            <VisualEditor 
+              template={selectedTemplate}
+              onBack={handleBackToTemplates}
+            />
+          )}
+        </main>
+      </div>
+    </ErrorBoundary>
   );
 }
 
