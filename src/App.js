@@ -34,11 +34,11 @@ function App() {
     <ErrorBoundary>
       <div className="App">
         <header className="app-header">
-          <h1>eBay Template Visual Editor</h1>
+          <h1>eBay HTML/CSS Template Generator & Visual Editor</h1>
           <div className="step-indicator">
-            <span className={currentStep === 'chatbot' ? 'active' : ''}>1. Design</span>
-            <span className={currentStep === 'templates' ? 'active' : ''}>2. Choose</span>
-            <span className={currentStep === 'editor' ? 'active' : ''}>3. Edit</span>
+            <span className={currentStep === 'chatbot' ? 'active' : ''}>1. Generate Templates</span>
+            <span className={currentStep === 'templates' ? 'active' : ''}>2. Choose Template</span>
+            <span className={currentStep === 'editor' ? 'active' : ''}>3. Edit & Export Code</span>
           </div>
         </header>
 

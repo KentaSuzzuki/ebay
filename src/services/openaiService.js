@@ -33,39 +33,39 @@ class OpenAIService {
   async generateTemplates(listingData) {
     const prompt = `Based on the following product information, generate 4 different eBay listing templates with HTML and CSS. Each template should be unique and suitable for this specific product.
 
-Product Information:
-- Name: ${listingData.productName}
-- Category: ${listingData.category}
-- Condition: ${listingData.condition}
-- Price: $${listingData.price}
-- Features: ${listingData.features}
-- Policies: ${listingData.policies}
-- Additional Info: ${listingData.additionalInfo}
+    Product Information:
+    - Name: ${listingData.productName}
+    - Category: ${listingData.category}
+    - Condition: ${listingData.condition}
+    - Price: $${listingData.price}
+    - Features: ${listingData.features}
+    - Policies: ${listingData.policies}
+    - Additional Info: ${listingData.additionalInfo}
 
-Please create 4 templates with these themes:
-1. Modern/Professional - Clean, contemporary design
-2. Luxury/Premium - Elegant, high-end styling
-3. Tech/Innovation - Modern tech-focused design
-4. Classic/Traditional - Traditional eBay style
+    Please create 4 templates with these themes:
+    1. Modern/Professional - Clean, contemporary design
+    2. Luxury/Premium - Elegant, high-end styling
+    3. Tech/Innovation - Modern tech-focused design
+    4. Classic/Traditional - Traditional eBay style
 
-For each template, provide:
-- Template name
-- Description
-- Complete HTML/CSS code
-- Key features list
+    For each template, provide:
+    - Template name
+    - Description
+    - Complete HTML/CSS code
+    - Key features list
 
-Format the response as JSON with this structure:
-{
-  "templates": [
+    Format the response as JSON with this structure:
     {
-      "id": 1,
-      "name": "Template Name",
-      "description": "Template description",
-      "html": "complete HTML code here",
-      "features": ["feature1", "feature2", "feature3", "feature4"]
-    }
-  ]
-}`;
+      "templates": [
+        {
+          "id": 1,
+          "name": "Template Name",
+          "description": "Template description",
+          "html": "complete HTML code here",
+          "features": ["feature1", "feature2", "feature3", "feature4"]
+        }
+      ]
+    }`;
 
     const messages = [
       {
